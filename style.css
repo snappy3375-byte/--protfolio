@@ -19,6 +19,9 @@ body {
     margin: 0;
     padding: 0;
     overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
 /* Mouse Follow Purple Glow Light Effect */
@@ -94,6 +97,7 @@ body {
     padding: 0 1rem;
     position: relative;
     z-index: 1;
+    flex: 1;
 }
 
 .hero h1 {
@@ -184,6 +188,7 @@ footer {
     padding: 2rem;
     border-top: 1px solid var(--border-color);
     margin-top: 3rem;
+    margin-top: auto;
 }
 /* Ultra-Smooth & Slow Page Transition Animation */
 /* Page Header Animation */
@@ -209,4 +214,12 @@ footer {
 .card.show {
     opacity: 1;
     transform: translateY(0);
+}
+
+/* Page Out (Exit) Animation */
+body.page-leaving {
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+    pointer-events: none;
 }
