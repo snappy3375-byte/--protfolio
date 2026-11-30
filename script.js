@@ -57,6 +57,12 @@ document.addEventListener('click', (e) => {
         return;
     }
 
+    const targetUrl = new URL(href, window.location.href);
+    if (targetUrl.href === window.location.href) {
+        e.preventDefault();
+        return;
+    }
+
     e.preventDefault();
     document.body.classList.add('page-leaving');
 
