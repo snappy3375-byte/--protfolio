@@ -39,3 +39,28 @@ document.addEventListener('DOMContentLoaded', () => {
         }, index * 150); 
     });
 });
+
+// Page Out Transition for internal links
+document.addEventListener('click', (e) => {
+    const link = e.target.closest('a');
+    if (!link) return;
+
+    const href = link.getAttribute('href');
+    // Skip empty links, anchors (#), new tabs (_blank), or external URLs
+    if (
+        !href ||
+        href.startsWith('#') ||
+        link.target === '_blank' ||
+        href.startsWith('http') ||
+        href.startsWith('mailto:')
+    ) {
+        return;
+    }
+
+    e.preventDefault();
+    document.body.classList.add('page-leaving');
+
+    setTimeout(() => {
+        window.location.href = href;
+    }, 350);
+});
