@@ -21,7 +21,7 @@ body {
     overflow-x: hidden;
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
+    min-height: 101vh;
 }
 
 /* Mouse Follow Purple Glow Light Effect */
@@ -98,6 +98,7 @@ body {
     position: relative;
     z-index: 1;
     flex: 1;
+    overflow-x: clip;
 }
 
 .hero h1 {
@@ -138,7 +139,9 @@ body {
     opacity: 0;
     overflow: hidden;
     margin: 0;
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 0.25s ease,
+                margin-top 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* Mouse Hover လုပ်လိုက်မှ စာတန်းများ ချောမွေ့စွာ ပေါ်လာမည် */
@@ -146,6 +149,9 @@ body {
     border-color: var(--purple-primary);
     transform: translateY(-4px);
     box-shadow: 0 10px 30px rgba(168, 85, 247, 0.2);
+    max-height: 160px; /* စာတန်း အရှည်နဲ့ အနီးစပ်ဆုံး ချိန်ထားပါ (အရမ်းမကြီးစေရန်) */
+    opacity: 1;
+    margin-top: 0.5rem;
 }
 
 .card:hover h3 {
@@ -153,9 +159,9 @@ body {
 }
 
 .card:hover p {
-    max-height: 200px;
+    max-height: 80px;
     opacity: 1;
-    margin-top: 0.5rem;
+    margin-top: 0.8rem;
 }
 
 .card:hover .tags {
@@ -222,4 +228,8 @@ body.page-leaving {
     transform: translateY(-10px);
     transition: opacity 0.35s ease, transform 0.35s ease;
     pointer-events: none;
+}
+
+html {
+    scrollbar-gutter: stable;
 }
